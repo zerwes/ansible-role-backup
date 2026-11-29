@@ -99,7 +99,7 @@ while [ $LOGIDX -gt 1 ]; do
         [ -f "$LOGFILE.$LOGIDX" ] && mv "$LOGFILE.$LOGIDX" "$LOGFILE.$BLOGIDX"
 done
 [ -f "$LOGFILE" ] && cp "$LOGFILE" "$LOGFILE.1"
-> "$LOGFILE"
+echo "start rotate {{ host }} @ $(date)" > "$LOGFILE"
 
 # rotate host {{ host }}
 declare -i ROTATE_DAILY={{ hostvars[host].backup_client_rotatecount_daily | default(0) }}
